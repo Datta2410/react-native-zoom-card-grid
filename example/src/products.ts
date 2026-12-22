@@ -1,0 +1,272 @@
+export type Product = {
+  id: string;
+  name: string;
+  emoji: string;
+  tint: string;
+  unit: string;
+  price: number;
+  mrp: number;
+  tag?: string;
+  rating: number;
+  reviews: number;
+  eta: number;
+  attributes: [string, string][];
+  options?: string[];
+};
+
+const seeds: Omit<Product, 'id'>[] = [
+  {
+    name: 'Classic Spiral Notebook (Multicolour)',
+    emoji: '📓',
+    tint: '#dfe8f5',
+    unit: '1 pc',
+    price: 100,
+    mrp: 120,
+    rating: 4.4,
+    reviews: 88,
+    eta: 8,
+    attributes: [
+      ['Pages', '220'],
+      ['Ruling', 'Single line'],
+      ['Cover', 'Paperback'],
+    ],
+  },
+  {
+    name: 'Velvet Poinsettia Plant',
+    emoji: '🌺',
+    tint: '#f6e3e3',
+    unit: '1 pc',
+    price: 431,
+    mrp: 599,
+    tag: 'Christmas',
+    rating: 4.6,
+    reviews: 42,
+    eta: 11,
+    attributes: [
+      ['Placement', 'Indoor'],
+      ['Pot', 'Medium'],
+      ['Care', 'Easy'],
+    ],
+  },
+  {
+    name: 'Die-cast Racer Car',
+    emoji: '🏎️',
+    tint: '#e2e6ea',
+    unit: '1 unit',
+    price: 179,
+    mrp: 189,
+    tag: 'Price drop',
+    rating: 4.3,
+    reviews: 120,
+    eta: 30,
+    attributes: [
+      ['Age', '3+ years'],
+      ['Material', 'Metal'],
+      ['Scale', '1:64'],
+    ],
+  },
+  {
+    name: 'Bloom Lip & Cheek Tint (Spicy)',
+    emoji: '💄',
+    tint: '#f9e0dc',
+    unit: '2 ml',
+    price: 479,
+    mrp: 499,
+    tag: 'New near you',
+    rating: 4.5,
+    reviews: 310,
+    eta: 8,
+    attributes: [
+      ['Finish', 'Natural'],
+      ['Paraben free', 'Yes'],
+      ['Shade', 'Spicy'],
+    ],
+    options: ['Santa Baby', 'Spicy', 'Softy', 'Cold Brew'],
+  },
+  {
+    name: 'Green Money Plant, Mandala Pot',
+    emoji: '🪴',
+    tint: '#e4f1e4',
+    unit: '1 pc',
+    price: 359,
+    mrp: 749,
+    rating: 4.2,
+    reviews: 24,
+    eta: 11,
+    attributes: [
+      ['Placement', 'Indoor'],
+      ['Pot', 'Small'],
+      ['Gift', 'Luck'],
+    ],
+  },
+  {
+    name: 'MyWave Sanitary Pads XL',
+    emoji: '🩲',
+    tint: '#eef7c9',
+    unit: '10 pcs',
+    price: 89,
+    mrp: 89,
+    rating: 4.7,
+    reviews: 184,
+    eta: 8,
+    attributes: [
+      ['Size', 'XL'],
+      ['Absorbency', 'High flow'],
+      ['Length', '28 cm'],
+    ],
+  },
+  {
+    name: 'Organic Methi Seeds',
+    emoji: '🌾',
+    tint: '#fbf1d6',
+    unit: '200 g',
+    price: 86,
+    mrp: 92,
+    tag: 'Gourmet',
+    rating: 4.4,
+    reviews: 61,
+    eta: 8,
+    attributes: [
+      ['Shelf life', '180 days'],
+      ['Type', 'Whole spice'],
+      ['Organic', 'Yes'],
+    ],
+  },
+  {
+    name: 'Christmas Print Paper Gift Bag',
+    emoji: '🎁',
+    tint: '#dbe7f6',
+    unit: '2 pcs',
+    price: 89,
+    mrp: 120,
+    rating: 4.1,
+    reviews: 33,
+    eta: 8,
+    attributes: [
+      ['Bag size', 'Small'],
+      ['Material', 'Paper'],
+      ['Pack', '2 pcs'],
+    ],
+    options: ['Medium', 'Small'],
+  },
+  {
+    name: 'Sweet Chilli Coated Peanuts',
+    emoji: '🥜',
+    tint: '#fde2d6',
+    unit: '80 g',
+    price: 90,
+    mrp: 99,
+    tag: 'Imported',
+    rating: 4.5,
+    reviews: 75,
+    eta: 8,
+    attributes: [
+      ['Protein', '19 g / 100 g'],
+      ['Shelf life', '14 months'],
+      ['Veg', 'Yes'],
+    ],
+  },
+  {
+    name: 'Crystal Ice Cubes',
+    emoji: '🧊',
+    tint: '#e3eef5',
+    unit: '700 g',
+    price: 180,
+    mrp: 180,
+    tag: 'Gourmet',
+    rating: 4.3,
+    reviews: 52,
+    eta: 8,
+    attributes: [
+      ['Shelf life', '12 months'],
+      ['Pieces', '9'],
+      ['Storage', 'Frozen'],
+    ],
+  },
+  {
+    name: 'Ginger Ale Sparkling Drink',
+    emoji: '🥤',
+    tint: '#eaf3dd',
+    unit: '250 ml',
+    price: 149,
+    mrp: 160,
+    rating: 4.0,
+    reviews: 19,
+    eta: 8,
+    attributes: [
+      ['Sugar', 'Low'],
+      ['Pack', '1 can'],
+      ['Chilled', 'Yes'],
+    ],
+  },
+  {
+    name: 'Sour Cream & Onion Chips',
+    emoji: '🥔',
+    tint: '#dff2e4',
+    unit: '90 g',
+    price: 139,
+    mrp: 160,
+    rating: 4.6,
+    reviews: 402,
+    eta: 8,
+    attributes: [
+      ['Shelf life', '12 months'],
+      ['Type', 'Chips'],
+      ['Veg', 'Yes'],
+    ],
+  },
+  {
+    name: 'Roasted Rice Cracker Mix (Wasabi)',
+    emoji: '🍘',
+    tint: '#ece6dc',
+    unit: '6 x 20 g',
+    price: 150,
+    mrp: 165,
+    rating: 4.2,
+    reviews: 28,
+    eta: 8,
+    attributes: [
+      ['Palm oil', 'No'],
+      ['Flavour', 'Wasabi'],
+      ['Shelf life', '6 months'],
+    ],
+  },
+  {
+    name: 'Natural Spring Water',
+    emoji: '💧',
+    tint: '#e2eef8',
+    unit: '24 x 250 ml',
+    price: 660,
+    mrp: 700,
+    rating: 4.8,
+    reviews: 96,
+    eta: 8,
+    attributes: [
+      ['Source', 'Alpine'],
+      ['Pack', '24'],
+      ['Glass', 'Yes'],
+    ],
+  },
+  {
+    name: 'Kettle Chips (Jalapeño)',
+    emoji: '🌶️',
+    tint: '#fbe3d3',
+    unit: '150 g',
+    price: 199,
+    mrp: 225,
+    tag: 'Imported',
+    rating: 4.4,
+    reviews: 57,
+    eta: 8,
+    attributes: [
+      ['Heat', 'Medium'],
+      ['Palm oil', 'No'],
+      ['Veg', 'Yes'],
+    ],
+  },
+];
+
+export const PRODUCTS: Product[] = Array.from({ length: 30 }, (_, i) => {
+  const seed = seeds[i % seeds.length]!;
+  return { ...seed, id: `p${i}` };
+});

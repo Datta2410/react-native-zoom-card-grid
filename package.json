@@ -37,23 +37,30 @@
     "clean": "del-cli lib",
     "prepare": "bob build",
     "typecheck": "tsc",
-    "lint": "eslint \"**/*.{js,ts,tsx}\""
+    "lint": "eslint \"**/*.{js,ts,tsx}\"",
+    "test": "jest"
   },
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "animation",
+    "shared-element",
+    "grid",
+    "pager",
+    "reanimated",
+    "gesture-handler"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/datta2410/react-native-zoom-card-grid.git"
+    "url": "git+https://github.com/Datta2410/react-native-zoom-card-grid.git"
   },
   "author": "datta2410 <yayathi2000@gmail.com> (https://github.com/datta2410)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/datta2410/react-native-zoom-card-grid/issues"
+    "url": "https://github.com/Datta2410/react-native-zoom-card-grid/issues"
   },
-  "homepage": "https://github.com/datta2410/react-native-zoom-card-grid#readme",
+  "homepage": "https://github.com/Datta2410/react-native-zoom-card-grid#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -63,22 +70,30 @@
     "@eslint/js": "^9.39.5",
     "@react-native/babel-preset": "0.89.1",
     "@react-native/eslint-config": "0.89.1",
+    "@types/jest": "^30",
     "@types/react": "^19.2.0",
     "del-cli": "^8.0.1",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-ft-flow": "^3.0.11",
     "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^30",
     "prettier": "^3.9.10",
     "react": "19.3.0",
     "react-native": "0.89.1",
     "react-native-builder-bob": "^0.44.2",
+    "react-native-gesture-handler": "~3.5.1",
+    "react-native-reanimated": "4.8.1",
+    "react-native-worklets": "0.14.1",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-gesture-handler": ">=3.0.0",
+    "react-native-reanimated": ">=4.0.0",
+    "react-native-worklets": ">=0.5.0"
   },
   "workspaces": [
     "example"
@@ -116,5 +131,16 @@
       "eslint"
     ],
     "version": "0.65.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "modulePathIgnorePatterns": [
+      "<rootDir>/example/node_modules",
+      "<rootDir>/lib/"
+    ],
+    "testMatch": [
+      "<rootDir>/src/**/__tests__/**/*.test.ts?(x)"
+    ],
+    "watchman": false
   }
 }
