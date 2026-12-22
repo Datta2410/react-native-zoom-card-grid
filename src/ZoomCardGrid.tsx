@@ -211,7 +211,11 @@ export function ZoomCardGrid<T>({
   );
 
   const revealCell = useCallback(
-    (index: number) => {
+    (
+      index: number,
+      mode: 'fullyVisible' | 'anyVisible' = 'fullyVisible',
+      animated = false
+    ) => {
       const row = rowLayouts.current.get(Math.floor(index / numColumns));
       if (!row) {
         return;
@@ -220,13 +224,17 @@ export function ZoomCardGrid<T>({
         row,
         scrollY.value,
         container.height,
-        contentHeight.current - container.height
+        contentHeight.current - container.height,
+        mode
       );
       if (target !== null) {
-        scrollY.value = target;
+        if (!animated) {
+          // Jump: update geometry now instead of waiting for the scroll event.
+          scrollY.value = target;
+        }
         scheduleOnUI(() => {
           'worklet';
-          scrollTo(scrollRef, 0, target, false);
+          scrollTo(scrollRef, 0, target, animated);
         });
       }
     },
@@ -239,7 +247,9 @@ export function ZoomCardGrid<T>({
       if (openIndexRef.current !== null || container.width === 0) {
         return;
       }
-      revealCell(index);
+      // A tapped cell is always at least partly on screen, so this only scrolls
+      // for ref.open() on an off-screen cell. Never jump the grid on a tap.
+      revealCell(index, 'anyVisible');
       if (!setActiveGeometry(index)) {
         return;
       }
@@ -299,13 +309,26 @@ export function ZoomCardGrid<T>({
 
   useImperativeHandle(ref, () => ({ open, close }), [open, close]);
 
+  // Once the card fully covers the grid, glide the row to the middle behind
+  // it, so closing lands on a centred row without the user seeing a scroll.
+  const onOpenSettled = useCallback(() => {
+    if (openIndexRef.current === null || closing.value === 1) {
+      return;
+    }
+    revealCell(pagerIndexRef.current, 'fullyVisible', true);
+  }, [closing, revealCell]);
+
   // Start the open animation once the overlay has mounted and laid out.
   useEffect(() => {
     if (openIndex === null) {
       return undefined;
     }
     const id = requestAnimationFrame(() => {
-      progress.value = withSpring(1, openSpring);
+      progress.value = withSpring(1, openSpring, (finished) => {
+        if (finished) {
+          scheduleOnRN(onOpenSettled);
+        }
+      });
     });
     return () => cancelAnimationFrame(id);
     // openSpring is read once per open on purpose.

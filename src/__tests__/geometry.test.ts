@@ -120,6 +120,17 @@ describe('scrollOffsetToReveal', () => {
     ).toBeNull();
   });
 
+  it('in "anyVisible" mode leaves a partly visible row alone', () => {
+    // Bottom row cut off by the screen edge (a tapped cell): no scroll.
+    expect(
+      scrollOffsetToReveal({ y: 700, height: 200 }, 0, 800, 2000, 'anyVisible')
+    ).toBeNull();
+    // Completely below the viewport: still revealed.
+    expect(
+      scrollOffsetToReveal({ y: 900, height: 200 }, 0, 800, 2000, 'anyVisible')
+    ).toBe(600);
+  });
+
   it('centres an off-screen row, clamped to the scroll range', () => {
     expect(scrollOffsetToReveal({ y: 1500, height: 200 }, 0, 800, 2000)).toBe(
       1200

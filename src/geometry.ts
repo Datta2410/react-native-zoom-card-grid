@@ -149,16 +149,30 @@ export function computeCardRect(
   };
 }
 
-/** Grid scroll offset that brings a row into view, or null if already visible. */
+/**
+ * Grid scroll offset that centres a row, or null when no scroll is needed.
+ *
+ * - `fullyVisible` (default): scroll unless the whole row is on screen. Used
+ *   while a card is open, where the grid is hidden behind it.
+ * - `anyVisible`: scroll only if no part of the row is on screen. Used when
+ *   opening, so tapping a row cut off by the screen edge doesn't make the grid
+ *   jump before the card opens.
+ */
 export function scrollOffsetToReveal(
   row: { y: number; height: number },
   scrollY: number,
   viewportHeight: number,
-  maxScrollY: number
+  maxScrollY: number,
+  mode: 'fullyVisible' | 'anyVisible' = 'fullyVisible'
 ): number | null {
   const visibleTop = scrollY;
   const visibleBottom = scrollY + viewportHeight;
-  if (row.y >= visibleTop && row.y + row.height <= visibleBottom) {
+  const rowBottom = row.y + row.height;
+  const visible =
+    mode === 'anyVisible'
+      ? rowBottom > visibleTop && row.y < visibleBottom
+      : row.y >= visibleTop && rowBottom <= visibleBottom;
+  if (visible) {
     return null;
   }
   const centered = row.y - (viewportHeight - row.height) / 2;
