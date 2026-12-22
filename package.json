@@ -1,6 +1,6 @@
 {
   "name": "react-native-zoom-card-grid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Grid of cards that zoom into a swipeable full-screen pager, with drag-down-to-dismiss that collapses back into its row",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
